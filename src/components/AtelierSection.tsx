@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { CheckCircle2, Diamond, MapPin } from "lucide-react";
 
@@ -222,6 +223,17 @@ export default function AtelierSection() {
             <span className="font-serif-luxury text-base tracking-[0.24em] text-white">
               AURELIA &amp; CO.
             </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-6 font-mono text-[11px] tracking-wider text-white/55 uppercase">
+            <Link href="/diamonds" className="hover:text-[#e8d089]">
+              All Cuts (3D)
+            </Link>
+            <Link href="/about" className="hover:text-[#e8d089]">
+              About Us
+            </Link>
+            <Link href="/contact" className="hover:text-[#e8d089]">
+              Contact Us
+            </Link>
           </div>
           <p className="font-mono text-[11px] tracking-wider text-white/40">
             © 2026 AURELIA &amp; CO. HAUTE JOAILLERIE · DEMO PRESENTATION

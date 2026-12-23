@@ -8,9 +8,9 @@ import { Diamond } from "lucide-react";
 const NAV_LINKS = [
   { label: "All Cuts (3D)", href: "/diamonds" },
   { label: "Craft Journey", href: "/#craft-journey" },
-  { label: "Heritage", href: "/#heritage" },
+  { label: "About Us", href: "/about" },
   { label: "Collection", href: "/#collection" },
-  { label: "Atelier", href: "/#atelier" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export default function Navbar() {
@@ -64,7 +64,7 @@ export default function Navbar() {
 
         {/* CTA */}
         <Link
-          href="/#consultation"
+          href="/contact"
           className="rounded-full border border-[#d4af37]/50 bg-[#d4af37]/10 px-5 py-2 text-[11px] font-medium tracking-[0.2em] text-[#e8d089] uppercase transition-all hover:border-[#e8d089] hover:bg-[#d4af37] hover:text-[#050507]"
         >
           Private Viewing

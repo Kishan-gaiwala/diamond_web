@@ -31,6 +31,7 @@ function DiamondModel({ cutType, stage }: DiamondSceneProps) {
   const orbitalRef1 = useRef<THREE.Mesh>(null);
   const orbitalRef2 = useRef<THREE.Mesh>(null);
   const innerCoreRef = useRef<THREE.Mesh>(null);
+  const introProgressRef = useRef<number>(0);
 
   const cutGeometry = useMemo(() => {
     if (cutType === "emerald") return createEmeraldCutGeometry();
@@ -46,11 +47,21 @@ function DiamondModel({ cutType, stage }: DiamondSceneProps) {
     [activeGeometry]
   );
 
-  useFrame((state, delta) => {
+  useFrame((state, rawDelta) => {
+    // Clamp delta so initial WebGL shader compilation never causes a frame jump
+    const delta = Math.min(rawDelta, 0.05);
     const t = state.clock.elapsedTime;
+    introProgressRef.current = Math.min(1, introProgressRef.current + delta * 0.75);
+    const easeOut = 1 - Math.pow(1 - introProgressRef.current, 3);
 
     if (groupRef.current) {
-      groupRef.current.rotation.y += delta * 0.3;
+      const targetScale = isRough ? 1.05 : 1.22;
+      const animatedScale = THREE.MathUtils.lerp(0.85, targetScale, easeOut);
+      groupRef.current.scale.setScalar(animatedScale);
+
+      // Gentle entrance spin that settles smoothly into steady showcase rotation
+      const extraSpin = (1 - easeOut) * delta * 1.4;
+      groupRef.current.rotation.y += delta * 0.3 + extraSpin;
       groupRef.current.rotation.x = THREE.MathUtils.lerp(
         groupRef.current.rotation.x,
         0.26 + state.pointer.y * 0.14,
